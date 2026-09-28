@@ -1,0 +1,160 @@
+:root {
+  --viewer-bg: #f4f5f7;
+  --viewer-card: #ffffff;
+  --viewer-text: #202124;
+  --viewer-muted: #697386;
+  --viewer-border: #ccd2da;
+  --viewer-accent: #1769aa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --viewer-bg: #15171a;
+    --viewer-card: #202328;
+    --viewer-text: #edf0f4;
+    --viewer-muted: #aab2bf;
+    --viewer-border: #454c56;
+    --viewer-accent: #8ab4f8;
+  }
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 24px;
+  background: var(--viewer-bg);
+  color: var(--viewer-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+}
+
+.viewer-app {
+  box-sizing: border-box;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: 48px 0;
+}
+
+.drop-zone {
+  box-sizing: border-box;
+  padding: 48px 32px;
+  border: 2px dashed var(--viewer-border);
+  border-radius: 18px;
+  background: var(--viewer-card);
+  text-align: center;
+}
+
+.drop-zone:focus-within,
+.drop-zone.is-dragging {
+  border-color: var(--viewer-accent);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--viewer-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.drop-zone h1 {
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+.drop-zone p:not(.eyebrow):not(.viewer-status) {
+  margin: 0 auto 24px;
+  max-width: 44rem;
+  color: var(--viewer-muted);
+  line-height: 1.6;
+}
+
+.file-button,
+.viewer-toolbar label {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--viewer-accent);
+  border-radius: 8px;
+  background: var(--viewer-accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.file-button input,
+.viewer-toolbar input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.viewer-status {
+  min-height: 1.5em;
+  margin: 20px 0 0;
+  color: var(--viewer-muted);
+}
+
+.viewer-status.error {
+  color: #b42318;
+}
+
+@media (prefers-color-scheme: dark) {
+  .viewer-status.error {
+    color: #ff9b8f;
+  }
+}
+
+html[data-safari-markdown-reader="true"] body {
+  background: var(--md-bg);
+}
+
+.viewer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(100% - 40px, 900px);
+  margin: 0 auto;
+  padding: 18px 0;
+}
+
+.viewer-toolbar-title {
+  overflow: hidden;
+  color: var(--md-muted);
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viewer-toolbar label {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 12px;
+  }
+
+  .viewer-app {
+    padding: 24px 0;
+  }
+
+  .drop-zone {
+    padding: 32px 20px;
+  }
+
+  .viewer-toolbar {
+    width: min(100% - 24px, 900px);
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "safari-md-reader",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local-first Safari Web Extension prototype for rendering Markdown files.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate.mjs"
+  }
+}
+

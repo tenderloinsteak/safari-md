@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Safari Markdown Reader",
+  "description": "Render local Markdown files in Safari when opened from Finder.",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "Open Markdown viewer",
+    "default_popup": "viewer.html"
+  }
+}
+
